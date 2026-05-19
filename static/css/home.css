@@ -368,6 +368,9 @@ body {
 /* =========================================================
    RESPONSIVIDADE: AJUSTES PARA CELULARES (MOBILE)
    ========================================================= */
+@media (max-width: 992px) and (orientation: landscape) {
+    /* Suas regras de ajuste vão aqui */
+}
 @media (max-width: 768px) {
     
     /* --- CORREÇÃO DO MENU --- */
