@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle - LixoZero</title>
+    <link rel="stylesheet" href="../static/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo-section">
+            <h1>Lixo<span>Zero</span></h1>
+            <p>GESTÃO MUNICIPAL</p>
+        </div>
+        <nav class="menu">
+            <a href="/index.html"><i data-lucide="arrow-left-circle"></i> Voltar ao Site</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-text">
+                <h2>Painel de Controle</h2>
+                <p>Monitore e gerencie os relatos de lixo irregular em Sítio Novo.</p>
+            </div>
+        </header>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EVIDÊNCIA</th>
+                        <th>LOCALIZAÇÃO</th>
+                        <th>DESCRIÇÃO</th>
+                        <th>STATUS</th>
+                        <th class="text-right">AÇÃO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in denuncias %}
+                    <tr>
+                        <td>
+                            {% if d.foto %}
+                                <div class="img-preview">
+                                    <img src="{{ d.foto }}" alt="Evidência">
+                                </div>
+                            {% else %}
+                                <span class="no-img">Sem anexo</span>
+                            {% endif %}
+                        </td>
+                        <td class="loc-text"><strong>{{ d.localizacao }}</strong></td>
+                        <td class="desc-text">{{ d.descricao }}</td>
+                        <td>
+                            <span class="status-badge {{ 'pendente' if d.status == 'Pendente' else 'coletado' }}">
+                                {{ d.status }}
+                            </span>
+                        </td>
+                        <td class="text-right">
+                            {% if d.status == 'Pendente' %}
+                                <button class="btn-action">Concluir Coleta</button>
+                            {% else %}
+                                <span class="done-icon"><i data-lucide="check-circle"></i> Coletado</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <i data-lucide="inbox"></i>
+                            <p>Nenhuma denúncia registrada no momento.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

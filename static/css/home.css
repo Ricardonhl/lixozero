@@ -1,0 +1,424 @@
+:root {
+    --verde-neon: #27ae60;
+    --branco-puro: #ffffff;
+    --preto-fundo: #000000;
+    --cinza-claro: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CORREÇÃO 1: Removido overflow:hidden fixo para permitir rolagem no celular */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--preto-fundo);
+    color: var(--branco-puro);
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   MENU LATERAL (CORRIGIDO)
+   ========================================================= */
+.menu-overlay {
+    height: auto;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    right: 0;
+    border-left: 3px solid var(--verde-neon);
+    overflow-x: hidden;
+    transition: 0.5s;
+
+}
+
+.menu-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    max-height: 1200px;
+    margin: 0 auto;
+    padding: 8px;
+    box-sizing: border-box;
+    z-index: 2;
+    position: relative;
+    padding: 7px 7% 8px;
+}
+
+
+.btn-menu {
+    display: inline-block;
+    width: max-content;
+    background-color: (var(--verde-neon));
+    padding: 8px 15px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+}
+.menu-content a {
+    text-decoration: none;
+    font-size: 15px;
+    color: black;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px;
+    transition: 0.3s;
+    padding: 20px;
+}
+
+.menu-content span{
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.50);
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+
+
+}
+
+.menu-content a:hover {
+    color: #2c3e50;
+    -webkit-text-stroke: 0.01px white;
+}
+
+.open-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 3000;
+    cursor: pointer;
+    color: var(--branco-puro);
+    background-color: black;
+    padding: 5px 10px;
+    border: 1px solid var(--verde-neon);
+    border-radius: 5px;
+}
+
+/* Garante que o conteúdo comece invisível */
+.scroll-reveal {
+    opacity: 0;
+    animation: reveal 3.0s ease-out forwards;
+    /* Adiciona um pequeno atraso para o vídeo carregar primeiro */
+    animation-delay: 2s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        /* Surge de baixo para cima */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulsar {
+    0% {transform: scale(1);}
+    50% {transform: scale(1);}
+    100% {transform: scale(1);}
+}
+
+/* =========================================================
+   LAYOUT E VÍDEO (CORRIGIDO PARA PREENCHER TUDO)
+   ========================================================= */
+.secao-unica {
+    position: relative;
+    min-height: 100vh;
+    /* min-height permite crescer no celular */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#videoFundo {
+    position: fixed;
+    /* Fixed garante que ele não fuja na rolagem */
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    /* Faz a mágica de preencher sem sobras */
+    pointer-events: none;
+}
+
+
+
+.grid-conteudo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 5%;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 2;
+    justify-items: center;
+}
+
+.bloco {
+    padding: 20px;
+    text-align: center;
+}
+
+.bloco i {
+    font-size: 3.5rem;
+    color: var(--verde-neon);
+    margin-bottom: 15px;
+}
+
+.bloco h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  text-shadow: 2px 2px 100px rgba(255, 255, 255, 0.8),
+    -2px -2px 0 #27ae60,  
+     2px -2px 0 #27ae60, 
+    -2px  2px 0 #27ae60, 
+     2px  2px 0 #27ae60;
+}
+
+.bloco p {
+    color: #1a1a1a;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+.bloco-lixozero h1 {
+    color: #2c3e50;
+    font-size: 5rem;
+
+    text-shadow: 5px 5px 100px #27ae60,
+    -2px -2px 0 #27ae60,  
+     2px -2px 0 #27ae60, 
+    -2px  2px 0 #27ae60, 
+     2px  2px 0 #27ae60;/* Brilho branco atrás */ 
+ }
+ 
+.bloco-lixozero h1 span {
+    color: var(--branco-puro);
+}
+
+.btn-primary
+.btn-secondary {
+    animation: pulsar 2s infinite ease-in-out;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: max-content; 
+    margin: 10px auto;
+    background-color: var(--verde-neon);
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+   background: #219150;
+   transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(-2px);
+    box-shadow: 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Fundo escurecido e desfocado */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px); /* Efeito Blur de alta tecnologia */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Painel Central Estilo Terminal */
+.modal-content {
+    background: #2baa60; /* Azul escuro profundo */
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #2c3e50; /* Borda Neon Azul */
+    box-shadow: 10px 10px 20px #2c3e50;
+    position: relative;
+    text-align: center;
+    color: black;
+    font-size: 1.3rem;
+    font-weight: 900;
+    font-family: 'Courier New', Courier, monospace; /* Tom de terminal */
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 50px;
+    cursor: pointer;
+    color: black;
+    transition: color 0.3s;
+}
+.close-btn:hover { color:red; }
+
+/* Estilização dos Inputs Futuristas */
+.input-group {
+    position: relative;
+    margin: 25px 0;
+    text-align: left;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #334155;
+    border-radius: 8px;
+    font-size: 18px;
+    color: black;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+.input-group input:focus {
+    border-bottom-color:#38bdf8;
+}
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    font-size: 20px;
+    font-weight: bold;
+}
+/* Efeito flutuante do label */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: -12px;
+    font-size: 1.3rem;
+    color: black;
+    font-weight: 900;
+
+}
+
+/* Botão de Ação */
+.btn-terminal {
+    width: 50%;
+    padding: 12px;
+    background: transparent;
+    border: 3px solid white;
+    border-radius: 30px;
+    color: black;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 0 0 rgba(56, 189, 248, 0.2);
+    font-size: 1rem;
+}
+.btn-terminal:hover {
+    background: #219150;
+   transform: translateY(-2px);
+}
+
+.erro-msg {
+    color: red;
+    margin-top: 20px;
+    font-size: 27px;
+    font-weight: bold;
+    min-height: 20px;
+    -webkit-text-stroke: 0.3px red;
+}
+/* =========================================================
+   RESPONSIVIDADE: AJUSTES PARA CELULARES (MOBILE)
+   ========================================================= */
+@media (max-width: 768px) {
+    
+    /* --- CORREÇÃO DO MENU --- */
+    .menu-content {
+        flex-direction: column; /* Coloca os links um embaixo do outro */
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 45px; /* Empurra os links para baixo, fugindo do botão MENU */
+        gap: 5px; /* Reduz o espaço entre os links */
+    }
+
+    .menu-content a {
+        padding: 10px; /* Diminui o espaçamento dos links para caberem melhor na tela */
+        font-size: 14px;
+    }
+
+    /* --- CORREÇÃO DOS BLOCOS E RODAPÉ --- */
+    .grid-conteudo {
+        gap: 5px; /* Junta os três blocos (reduz drasticamente o espaço entre eles) */
+        padding: 5px 5%;
+    }
+
+    .bloco {
+        padding: 5px; /* Tira o excesso de espaço dentro da caixa de cada bloco */
+    }
+
+    .bloco i {
+        font-size: 2rem; /* Diminui um pouco mais os ícones verdes para ganhar espaço */
+        margin-bottom: 5px;
+    }
+
+    .bloco h2 {
+        font-size: 1.1rem; /* Títulos menores para economizar linhas */
+        margin-bottom: 5px;
+    }
+
+    .bloco p {
+        padding: 8px; /* Reduz a "gordura" da caixa branca do texto */
+        font-size: 0.85rem;
+    }
+
+    /* --- REDUÇÃO DOS ITENS GRANDES --- */
+    .bloco-lixozero h1 {
+        font-size: 2.5rem; /* Diminui o título principal para liberar espaço vertical */
+        text-shadow: 2px 2px 30px #27ae60, -1px -1px 0 #27ae60, 1px -1px 0 #27ae60, -1px 1px 0 #27ae60, 1px 1px 0 #27ae60;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+}

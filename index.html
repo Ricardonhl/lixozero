@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <title>LixoZero - Solução Inteligente para Sítio Novo</title>
+    <link rel="stylesheet" href="./static/css/home.css">
+    <link rel="stylesheet" href="static/css/whatsapp.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="grid-conteudo scroll-reveal"></div>
+
+    <div id="menuLateral" class="menu-overlay">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+
+        <div class="menu-content">
+            <span>
+                <!-- Links arrumados para a estrutura da raiz (Index) -->
+                <a href="templetes/mapa.html">MAPA INTERATIVO</a>
+                <a href="templetes/coletas.html">SUPER COLETAS</a>
+                <a href="templetes/denunciar.html">DENUNCIAR</a>
+                <a href="templetes/sobre.html">SOBRE NÓS</a>
+                <a href="templetes/contato.html">CONTATO</a>
+                <a href="index.html">HOME</a>
+                <a href="templetes/admin.html" onclick="abrirLogin(); return false;">LOGIN</a>
+            </span>
+        </div>
+    </div>
+
+    <span class="open-btn" onclick="toggleNav()">
+        <i class="fa-solid fa-bars"></i> MENU
+    </span>
+
+    <section class="secao-unica">
+
+        <video autoplay muted loop playsinline id="videoFundo">
+            <source src="static/videos/video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos.
+        </video>
+
+        <div class="video-overlay"></div>
+
+        <div class="grid-conteudo">
+
+            <div class="bloco bloco-monitoramento scroll-reveal">
+                <i class="fa-solid fa-tower-broadcast"></i>
+                <h2>Monitoramento <span>24h</span></h2>
+                <p>Acompanhe a limpeza urbana em tempo real. Nossa plataforma geolocaliza os pontos críticos de Sítio Novo do Tocantins.</p>
+            </div>
+
+            <div class="bloco bloco-lixozero scroll-reveal">
+                <h1>Lixo<span>Zero</span></h1>
+                <p class="tagline">TECNOLOGIA A SERVIÇO DA SUSTENTABILIDADE</p>
+                <div class="botoes-acao">
+                    <a href="templetes/denunciar.html" class="btn-primary">REPORTAR AGORA</a>
+                    <a href="templetes/mapa.html" class="btn-secondary">VER MAPA</a>
+                </div>
+            </div>
+
+            <div class="bloco bloco-rotas scroll-reveal">
+                <i class="fa-solid fa-route"></i>
+                <h2>Rotas Inteligentes</h2>
+                <p>Otimização de rotas para caminhões de coleta. Redução de custos e aumento da eficiência nos bairros de Sítio Novo.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <a href="https://www.whatsapp.com/?lang=pt_BR" class="btn-whatsapp-flutuante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function toggleNav() {
+            const menu = document.getElementById("menuLateral");
+            if (menu.style.width === "105%") {
+                menu.style.width = "0";
+            } else {
+                menu.style.width = "105%";
+            }
+        }
+    </script>
+
+    <!-- ESTRUTURA DO MODAL SECRETO -->
+    <div id="modal-login" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharLogin()">&times;</span>
+
+            <h2 id="titulo-typing"></h2>
+
+            <form id="form-admin" onsubmit="validarAcesso(event)">
+                <div class="input-group">
+                    <input type="text" id="user-admin" required placeholder=" ">
+                    <label>Identificador</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="senha-admin" required placeholder=" ">
+                    <label>Chave de Acesso</label>
+                </div>
+                <button type="submit" class="btn-terminal">AUTENTICAR</button>
+            </form>
+            <p id="erro-autenticacao" class="erro-msg"></p>
+        </div>
+    </div>
+
+    <script>
+        const textoPrompt = "ACESSO ADMINISTRADOR";
+        let indexTexto = 0;
+
+        function abrirLogin() {
+            const modal = document.getElementById('modal-login');
+            modal.style.display = 'flex';
+            document.getElementById('titulo-typing').innerHTML = "";
+            indexTexto = 0;
+            efeitoDigitacao();
+        }
+
+        function fecharLogin() {
+            document.getElementById('modal-login').style.display = 'none';
+            document.getElementById('erro-autenticacao').innerText = "";
+            document.getElementById('form-admin').reset();
+        }
+
+        function efeitoDigitacao() {
+            if (indexTexto < textoPrompt.length) {
+                document.getElementById('titulo-typing').innerHTML += textoPrompt.charAt(indexTexto);
+                indexTexto++;
+                setTimeout(efeitoDigitacao, 80);
+            }
+        }
+
+        function validarAcesso(event) {
+            event.preventDefault();
+            const usuario = document.getElementById('user-admin').value;
+            const senha = document.getElementById('senha-admin').value;
+            
+            if (usuario === "admin" && senha === "123") {
+                sessionStorage.setItem('admin_autenticado', 'true');
+                window.location.href = "templetes/admin.html"; 
+            } else {
+                const erroCampo = document.getElementById('erro-autenticacao');
+                erroCampo.innerText = "ACESSO NEGADO";
+            }
+        }
+    </script>
+
+</body>
+<footer style="background-color: #27ae60; color: #ffffff; position: fixed; bottom: 0; width: 100%; padding: 10px 20px; font-family: sans-serif; font-size: 15px; box-sizing: border-box; margin: 0; flex-shrink: 0;">
+    <div style="max-width: 100%; margin: 0 auto; display: flex; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <strong style="font-size: 14px; color: #ffffff;">Lixo Zero</strong>
+            <span style="font-size: 12px; color: #ffffff;">&copy; 2026 Todos os direitos reservados.</span>
+        </div>
+        <div style="font-size: 12px; color: #ffffff;">
+            Desenvolvido por <strong style="color: #ffffff;">GRUPO 04</strong> | 🌿 <span style="color: #ffffff;">3° Período TADS</span>
+        </div>
+    </div>
+</footer>
+
+</html>
