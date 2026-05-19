@@ -369,7 +369,31 @@ body {
    RESPONSIVIDADE: AJUSTES PARA CELULARES (MOBILE)
    ========================================================= */
 @media (max-width: 992px) and (orientation: landscape) {
-    /* Suas regras de ajuste vão aqui */
+    
+    /* 1. Pega a div pai (que envolve os 3 blocos) e coloca lado a lado */
+    .container-dos-blocos {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px; /* Espaço entre os blocos */
+        padding-top: 70px; /* Empurra para baixo para fugir do menu do topo */
+    }
+
+    /* 2. Define que cada bloco vai ocupar um terço do espaço e diminui as margens internas */
+    .cada-bloco {
+        width: 32%; /* Deixa os 3 blocos proporcionais */
+        padding: 10px; /* Reduz o respiro interno para economizar espaço */
+        margin: 0; 
+    }
+
+    /* 3. Reduz o tamanho das fontes dos títulos e textos dentro dos blocos */
+    .cada-bloco h3 { /* Troque h3 pela tag de título que você usou */
+        font-size: 14px !important;
+    }
+
+    .cada-bloco p { /* Troque p pela tag de texto que você usou */
+        font-size: 11px !important;
+    }
 }
 @media (max-width: 768px) {
     
